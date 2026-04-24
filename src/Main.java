@@ -1,8 +1,19 @@
 package palindromeCheckerApp;
- class UseCase1Palindrome {
+class PalindromeChecker {
     public static void main(String[] args) {
-        System.out.println("Welcome to the Palindrome Checker App");
-        System.out.println("Version : 1.0");
-        System.out.println("System initialized successfully.");
+        String input = "madam";
+        String reversed = "";
+
+        String cleanInput = input.toLowerCase();
+
+        for (int i = cleanInput.length() - 1; i >= 0; i--) {
+            reversed += cleanInput.charAt(i);
+        }
+
+        if (cleanInput.equals(reversed)) {
+            System.out.println("The string \"" + input + "\" is a palindrome.");
+        } else {
+            System.out.println("The string \"" + input + "\" is not a palindrome.");
+        }
     }
 }
